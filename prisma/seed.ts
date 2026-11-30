@@ -279,7 +279,8 @@ async function main() {
 
   // Admin account
   const adminEmail = (process.env.ADMIN_EMAIL ?? "admin@sellinggas.local").toLowerCase();
-  const existingAdmin = await db.user.findUnique({ where: { email: adminEmail } });
+  // Only create an admin when the store has none, so re-seeding never adds a second admin account.
+  const existingAdmin = await db.user.findFirst({ where: { OR: [{ email: adminEmail }, { role: "ADMIN" }] } });
   if (!existingAdmin) {
     const password = process.env.ADMIN_PASSWORD ?? randomBytes(9).toString("base64url");
     await db.user.create({
@@ -295,7 +296,7 @@ async function main() {
     });
     console.log(`\nAdmin account created:\n  email:    ${adminEmail}\n  password: ${password}\n  (change it after first login)\n`);
   } else {
-    console.log(`Admin account ${adminEmail} already exists — left unchanged.`);
+    console.log(`An admin account already exists (${existingAdmin.email}) — left unchanged.`);
   }
 
   console.log(`Seed complete. ${created} new products inserted.`);
