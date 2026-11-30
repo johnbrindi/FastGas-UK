@@ -8,11 +8,14 @@ import {
   CircleCheck,
   ClipboardCheck,
   CreditCard,
+  ExternalLink,
+  FileCheck,
   Headset,
   PackageCheck,
   Quote,
   ShieldCheck,
   ShoppingBag,
+  Star,
   Truck,
   Zap,
 } from "lucide-react";
@@ -104,25 +107,33 @@ export default async function HomePage() {
   return (
     <div className="bg-[#0e0c0b] text-white">
       {/* 1. Hero + trust pills */}
-      <section className="relative overflow-hidden">
-        {hero?.imageUrl && <Image src={hero.imageUrl} alt="" fill priority sizes="100vw" className="object-cover object-right opacity-60 md:opacity-90" />}
-        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-[#0e0c0b] via-[#0e0c0b]/85 to-transparent" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20 md:py-28">
-          <p className={eyebrow + " mb-4"}>Professional culinary supply</p>
-          <h1 className="max-w-2xl font-serif text-[2.1rem] font-bold leading-[1.1] min-[400px]:text-4xl md:text-6xl">{hero?.title ?? "Professional culinary gas, done properly"}</h1>
-          {hero?.subtitle && <p className="mt-5 max-w-xl text-base text-white/70 md:text-lg">{hero.subtitle}</p>}
+      <section className="relative overflow-hidden min-h-[75vh] flex items-center justify-center">
+        {hero?.imageUrl && <Image src={hero.imageUrl} alt="" fill priority sizes="100vw" className="object-cover object-center" />}
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-[#0e0c0b]/75 via-[#0e0c0b]/65 to-[#0e0c0b]/90" />
+        <div className="relative z-10 mx-auto flex max-w-5xl flex-col items-center px-4 py-20 text-center sm:py-28 md:py-36">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.25em] text-white/60 sm:text-xs">FastGas UK</p>
+          <h1 className="max-w-4xl font-serif text-3xl font-bold leading-[1.15] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+            {hero?.title ?? "FastGas Nitrous Oxide: Premium CreamChargers for Sale"}
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-white/80 sm:text-lg">
+            {hero?.subtitle ?? "Order high-purity FastGas 670g, 2000g, and Smartwhip cylinders with guaranteed 48-hour delivery across the UK, Ireland, and Europe."}
+          </p>
           <div className="mt-8 flex flex-col gap-3 min-[420px]:flex-row">
-            <ButtonLink href={hero?.linkUrl ?? "/products"} size="lg" className="bg-white text-[#0e0c0b] hover:bg-white/90">
-              {hero?.linkLabel ?? "Shop retail"}
+            <ButtonLink href={hero?.linkUrl ?? "/products"} size="lg" className="bg-white px-7 text-[#0e0c0b] hover:bg-white/90 font-medium">
+              {hero?.linkLabel ?? "Shop Retail"} →
             </ButtonLink>
-            <ButtonLink href="/wholesale" size="lg" className="border border-white/30 bg-transparent text-white hover:bg-white/10">
-              Wholesale orders
+            <ButtonLink href="/wholesale" size="lg" className="border border-white/40 bg-transparent px-7 text-white hover:bg-white/10 font-medium">
+              Wholesale Orders
             </ButtonLink>
           </div>
-          <ul className="mt-8 flex flex-wrap gap-2">
-            {["Food-grade E942", "Age-verified orders", "Tracked UK delivery"].map((t) => (
-              <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-white/85 backdrop-blur">
-                <CircleCheck className="size-3.5 text-[#7dc47d]" aria-hidden /> {t}
+          <ul className="mt-12 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold uppercase tracking-[0.15em] text-white/70 sm:text-sm">
+            {[
+              { icon: Star, label: "SHOP PREMIUM" },
+              { icon: Zap, label: "SHIPS IN 24 HOURS" },
+              { icon: ShieldCheck, label: "FREE REPLACEMENT GUARANTEE" },
+            ].map(({ icon: Icon, label }) => (
+              <li key={label} className="inline-flex items-center gap-2">
+                <Icon className="size-4 text-[#7dc47d]" aria-hidden /> {label}
               </li>
             ))}
           </ul>
@@ -131,12 +142,11 @@ export default async function HomePage() {
 
       {/* 2. Trust strip */}
       <section className="border-y border-white/10 bg-[#090807]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 text-sm md:grid-cols-4">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 gap-x-4 gap-y-5 px-4 py-6 text-sm md:grid-cols-3">
           {[
-            { icon: Truck, title: "Tracked delivery", text: "Fast dispatch once verified" },
-            { icon: ShieldCheck, title: "Age verified", text: `${settings.minimumAge}+ checks on every order` },
-            { icon: BadgeCheck, title: "Culinary grade", text: "99.9% E942 food-grade N2O" },
-            { icon: Headset, title: "Real support", text: whatsapp ? "Chat with us on WhatsApp" : "Our team is here to help" },
+            { icon: ShieldCheck, title: "Shop Premium", text: "Genuine food-grade E942 products" },
+            { icon: Truck, title: "Ships in 24 Hours", text: "Fast dispatch once verified" },
+            { icon: PackageCheck, title: "Free Replacement Guarantee", text: "We've got you covered" },
           ].map(({ icon: Icon, title, text }) => (
             <div key={title} className="flex items-center gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-md bg-white/5">
@@ -155,18 +165,17 @@ export default async function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:pt-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
-            <p className={eyebrow}>Why {settings.storeName}</p>
-            <h2 className={sectionTitle}>Supplying kitchens that can&apos;t afford to run out</h2>
+            <p className={eyebrow}>FastGas UK Solutions</p>
+            <h2 className={sectionTitle}>Built for Customers &amp; Retailers</h2>
             <p className="mt-4 text-sm leading-relaxed text-white/65 sm:text-base">
-              Cream chargers, regulated cylinders, whippers and accessories for restaurants, cafés, bakeries and caterers, with retail packs for home cooks and case or
-              pallet quantities for the trade.
+              FastGas UK supplies high-purity food-grade N2O cylinders, cream chargers and accessories. Direct sourcing from manufacturers means genuine stock, competitive pricing, and fast 48-hour delivery across the UK, Ireland, and Europe.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { icon: Zap, title: "Fast dispatch", text: "Verified orders are packed and dispatched quickly with tracking." },
-              { icon: BadgeCheck, title: "Genuine stock", text: "Food-grade products sourced from established manufacturers." },
-              { icon: Building2, title: "Trade ready", text: "Wholesale pricing, bulk quantities and a dedicated trade desk." },
+              { icon: Zap, title: "Lightning Fast Speed", text: "Orders processed within 24 hours. Priority shipping for wholesale partners." },
+              { icon: BadgeCheck, title: "Authenticity Guaranteed", text: "Sourced directly from manufacturers. 100% genuine products, every time." },
+              { icon: Building2, title: "Trade Ready", text: "Wholesale pricing, bulk quantities and a dedicated trade desk for businesses." },
             ].map(({ icon: Icon, title, text }) => (
               <div key={title} className="rounded-md border border-[#292423] bg-black p-5">
                 <Icon className="size-6 text-[#7dc47d]" aria-hidden />
@@ -198,15 +207,15 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 5. Featured selection */}
+      {/* 5. Bestsellers carousel */}
       {featured.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 pt-14 sm:pt-20">
-          <SectionHead kicker="Bestsellers" title="Featured selection" href="/products" linkLabel="View all" />
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
+          <SectionHead kicker="Featured Selection" title="Bestsellers" href="/products" linkLabel="View all" />
+          <Carousel label="Bestsellers" className="mt-8">
             {featured.map((p) => (
-              <ProductTile key={p.id} product={p} currency={settings.currency} inGrid />
+              <ProductTile key={p.id} product={p} currency={settings.currency} showFullButton />
             ))}
-          </div>
+          </Carousel>
         </section>
       )}
 
@@ -232,7 +241,7 @@ export default async function HomePage() {
                   <span className="block font-serif text-2xl font-semibold leading-tight text-white">{c.name}</span>
                   {c.description && <span className="mt-2 line-clamp-3 block text-sm leading-relaxed text-white/70">{c.description}</span>}
                   <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-[#7dc47d]">
-                    View all <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+                    VOIR TOUT <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
                   </span>
                 </span>
               </Link>
@@ -301,24 +310,52 @@ export default async function HomePage() {
         </dl>
       </section>
 
-      {/* 10. Testimonials (only genuine reviews entered by staff) */}
+      {/* 10. Testimonials matching buyfastgas.uk */}
       {settings.testimonials.length > 0 && (
         <section className="mx-auto max-w-7xl px-4 pt-14 sm:pt-20">
-          <SectionHead kicker="Reviews" title="What our customers say" />
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {settings.testimonials.slice(0, 6).map((t) => (
-              <figure key={t.name + t.quote} className="flex flex-col rounded-md border border-[#292423] bg-black p-6">
-                <Quote className="size-6 text-[#7dc47d]" aria-hidden />
-                <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-white/80">{t.quote}</blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t border-white/10 pt-4">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-[#7dc47d]/20 text-sm font-semibold">{t.name.charAt(0).toUpperCase()}</span>
-                  <span>
-                    <span className="block text-sm font-semibold">{t.name}</span>
-                    {t.location && <span className="block text-xs text-white/50">{t.location}</span>}
-                  </span>
-                </figcaption>
-              </figure>
-            ))}
+          <SectionHead kicker="Testimonials" title="Trusted by Thousands" />
+          <div className="mt-8 grid gap-6 md:grid-cols-3">
+            {settings.testimonials.slice(0, 3).map((t, i) => {
+              const testimonialImages = [
+                "/images/fastgas/testimonial-jennifer.jpg",
+                "/images/fastgas/testimonial-matteo.jpg",
+                "/images/fastgas/testimonial-directeur.jpg",
+              ];
+              return (
+                <div
+                  key={t.name + t.quote}
+                  className="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-white/[0.02] transition-colors duration-500 hover:border-[#6b5ad4]/40"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden border-b border-white/10">
+                    <Image
+                      src={testimonialImages[i] ?? testimonialImages[0]}
+                      alt={t.name}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-[#6b5ad4] px-2.5 py-1 text-[10px] font-bold text-white shadow-lg">
+                      <FileCheck className="size-3" /> VERIFIED PROOF
+                    </div>
+                  </div>
+                  <div className="flex flex-1 flex-col p-6 sm:p-7">
+                    <Quote className="size-6 text-[#a78bfa] opacity-60" aria-hidden />
+                    <p className="mt-4 flex-1 text-sm italic leading-relaxed text-white/80">{t.quote}</p>
+                    <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
+                      <div>
+                        <p className="font-serif text-base font-bold tracking-wide text-white">{t.name}</p>
+                        {t.location && (
+                          <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#a78bfa]">
+                            {t.location}
+                          </p>
+                        )}
+                      </div>
+                      <ExternalLink className="size-4 text-white/30 transition-colors group-hover:text-[#a78bfa]" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       )}

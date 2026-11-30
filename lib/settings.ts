@@ -25,7 +25,7 @@ export type SiteSettings = {
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
-  storeName: "sellingGas CM",
+  storeName: "FastGas UK",
   currency: "GBP",
   allowedCountries: ["GB"],
   shippingFlat: 695,

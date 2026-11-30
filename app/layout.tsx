@@ -9,11 +9,11 @@ const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["lati
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: {
-    default: "sellingGas CM | Professional Culinary Gas & Cream Chargers",
-    template: "%s | sellingGas CM",
+    default: "FastGas UK | Premium Nitrous Oxide & Cream Chargers",
+    template: "%s | FastGas UK",
   },
   description:
-    "Culinary-grade cream chargers, regulated cylinders, cream whippers and accessories for professional kitchens. Strictly 18+, culinary use only.",
+    "Order high-purity FastGas 670g, 2000g, and Smartwhip cylinders with guaranteed 48-hour delivery across the UK, Ireland, and Europe.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

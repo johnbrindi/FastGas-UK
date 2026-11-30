@@ -10,21 +10,23 @@ import bcrypt from "bcryptjs";
 import { randomBytes } from "node:crypto";
 
 const db = new PrismaClient();
-const img = (f: string) => `/images/products/${f}.svg`;
+const fgImg = (f: string) => `/images/fastgas/${f}`;
 
 const categories = [
-  { slug: "cream-chargers", name: "Cream Chargers", description: "8g culinary-grade N2O chargers for cream whippers, in retail boxes and trade cartons.", imageUrl: "/images/categories/cream-chargers.svg", sortOrder: 1 },
-  { slug: "cylinders-regulators", name: "Cylinders & Regulators", description: "High-capacity culinary cylinders paired with pressure regulators for professional kitchens.", imageUrl: "/images/categories/cylinders.svg", sortOrder: 2 },
-  { slug: "cream-whippers", name: "Cream Whippers", description: "Stainless-steel and aluminium whippers for cream, mousses, espumas and infusions.", imageUrl: "/images/categories/whippers.svg", sortOrder: 3 },
-  { slug: "soda-co2", name: "Soda & CO2", description: "CO2 chargers for soda siphons and carbonated drinks.", imageUrl: "/images/categories/soda.svg", sortOrder: 4 },
-  { slug: "accessories", name: "Accessories", description: "Decorating nozzles, cleaning kits, hoses and replacement parts.", imageUrl: "/images/categories/accessories.svg", sortOrder: 5 },
-  { slug: "trade-packs", name: "Trade Packs", description: "Case and pallet quantities for approved catering and hospitality accounts.", imageUrl: "/images/categories/trade.svg", sortOrder: 6 },
+  { slug: "fastgas", name: "FastGas", description: "Authentic FastGas 670g & 2000g Food-Grade L942 Cream Charger Tanks, Wholesale Cases & Full Pallets.", imageUrl: fgImg("fastgas-670g-cylinder.jpg"), sortOrder: 1 },
+  { slug: "smartwhips", name: "Smartwhips", description: "Authentically Food-Grade N942 Nitrous Oxide Tanks from FastGas, SmartWhip & Creamy.", imageUrl: fgImg("smartwhip-640g-cylinder.jpg"), sortOrder: 2 },
+  { slug: "cream-chargers", name: "Cream Chargers", description: "Professional 8g food-grade N2O cream chargers in retail boxes and trade cartons.", imageUrl: fgImg("mosa-box24.png"), sortOrder: 3 },
+  { slug: "cream-deluxe", name: "Cream Deluxe", description: "Authentic 666g & 2000g Food-Grade L942 Cream Charger Tanks, Wholesale Cases & Full Pallets.", imageUrl: fgImg("cream-deluxe-666g-cylinder.jpg"), sortOrder: 4 },
+  { slug: "nitrous-oxide", name: "Nitrous Oxide", description: "Authentically Food-Grade N942 Nitrous Oxide Tanks from FastGas, SmartWhip & Creamy.", imageUrl: fgImg("nitrous-oxide-bulk-wholesale.png"), sortOrder: 5 },
 ];
 
 const brands = [
-  { slug: "sellinggas", name: "sellingGas" },
-  { slug: "sellinggas-pro", name: "sellingGas Pro" },
-  { slug: "kitchenline", name: "KitchenLine" },
+  { slug: "fastgas", name: "FastGas" },
+  { slug: "smartwhip", name: "SmartWhip" },
+  { slug: "cream-deluxe", name: "Cream Deluxe" },
+  { slug: "mosa", name: "Mosa" },
+  { slug: "goldwhip", name: "GoldWhip" },
+  { slug: "exotic-whip", name: "Exotic Whip" },
 ];
 
 type SeedProduct = {
@@ -59,118 +61,138 @@ const N2O_SPECS: [string, string][] = [
 ];
 
 const products: SeedProduct[] = [
+  // ── FastGas Cylinders ─────────────────────────────────────────────────────
   {
-    sku: "SG-CH-024", slug: "cream-chargers-8g-box-of-24", name: "Cream Chargers 8g — Box of 24", category: "cream-chargers", brand: "sellinggas",
-    short: "Recyclable steel 8g chargers with universal thread, filled with 99.9% culinary-grade N2O (E942).",
-    description: "A compact box of 24 recyclable steel cream chargers for standard cream whippers.\n\nEach charger contains 8g of 99.9% pure culinary-grade nitrous oxide (E942) with no added oil, giving clean, neutral-tasting results for whipped cream, mousses and espumas.\n\n## Usage\nUse one charger per 0.5L whipper or two per 1L whipper. Always follow the whipper manufacturer's instructions and store chargers below 50°C.",
-    price: 1499, salePrice: 1199, stock: 240, featured: true, bestseller: true, soldCount: 412, images: [img("chargers-24")],
-    specs: [...N2O_SPECS, ["Contents", "24 × 8g chargers"], ["Material", "Recyclable steel"]],
+    sku: "FG-670G", slug: "fastgas-original-nitrous-oxide-cylinder", name: "FastGas Original 670g Nitrous Oxide Cylinder",
+    category: "fastgas", brand: "fastgas",
+    short: "High-purity FastGas 670g food-grade N2O cylinder for cream whippers and culinary infusions.",
+    description: "The FastGas Original 670g cylinder delivers consistent food-grade nitrous oxide (E942) for professional cream whippers, espumas and culinary infusions.\n\n## Why FastGas?\nDirectly sourced from the manufacturer, every cylinder is pressure-tested and certified for culinary use.\n\n## Usage\nConnect via a compatible regulator to your cream whipper. Never inhale. Store upright below 50°C.",
+    price: 11095, salePrice: 10999, stock: 450, featured: true, bestseller: true, soldCount: 892,
+    images: [fgImg("fastgas-670g-cylinder.jpg"), fgImg("fastgas-670g.jpg")],
+    specs: [...N2O_SPECS, ["Net weight", "670g N2O"], ["Volume", "approx. 500L gas"]],
   },
   {
-    sku: "SG-CH-050", slug: "cream-chargers-8g-box-of-50", name: "Cream Chargers 8g — Box of 50", category: "cream-chargers", brand: "sellinggas",
-    short: "Mid-size box of 50 culinary chargers — ideal for cafés and dessert bars.",
-    description: "Fifty 8g culinary-grade N2O chargers in a single box, sized for busy cafés, dessert bars and pastry sections.\n\n## Usage\nOne charger per 0.5L whipper. Dispose of empty steel chargers in metal recycling.",
-    price: 2799, salePrice: 2399, wholesalePrice: 1899, wholesaleMinQty: 10, wholesaleAvailable: true, stock: 180, featured: true, soldCount: 268, images: [img("chargers-50")],
-    specs: [...N2O_SPECS, ["Contents", "50 × 8g chargers"]],
+    sku: "FG-2000G", slug: "fastgas-original-2000g-nitrous-oxide-cream-charger-cylinder", name: "FastGas Original 2000g Nitrous Oxide Cream Charger Cylinder",
+    category: "fastgas", brand: "fastgas",
+    short: "High-capacity 2000g FastGas N2O cylinder — perfect for high-volume professional kitchens.",
+    description: "The FastGas Original 2000g is the go-to cylinder for professional kitchens that go through hundreds of chargers a week.\n\n## Specification\n- 2000g of food-grade N2O (E942)\n- Aluminium cylinder\n- Compatible with all standard regulators",
+    price: 10099, salePrice: 9995, stock: 300, featured: true, bestseller: true, soldCount: 654,
+    images: [fgImg("fastgas-original-2000g.png")],
+    specs: [...N2O_SPECS, ["Net weight", "2000g N2O"], ["Cylinder", "Aluminium"]],
   },
   {
-    sku: "SG-CH-100", slug: "pro-cream-chargers-8g-box-of-100", name: "Pro Cream Chargers 8g — Box of 100", category: "cream-chargers", brand: "sellinggas-pro",
-    short: "Professional bulk box of 100 chargers with consistent fill weight for high-volume kitchens.",
-    description: "Our Pro line is weight-checked for a consistent fill, so every batch of cream comes out the same.\n\n## Who it's for\nHotels, banqueting kitchens and patisseries that go through a whipper's worth of cream every service.",
-    price: 4999, wholesalePrice: 3699, wholesaleMinQty: 6, wholesaleAvailable: true, stock: 95, bestseller: true, soldCount: 198, images: [img("chargers-100")],
-    specs: [...N2O_SPECS, ["Contents", "100 × 8g chargers"]],
+    sku: "FG-PALLET-670G", slug: "fastgas-670g-full-pallet-75-cases-450-cylinders", name: "FastGas 670g Full Pallet (75 Cases / 450 Cylinders)",
+    category: "fastgas", brand: "fastgas",
+    short: "Full Euro pallet of FastGas 670g cylinders — 75 cases / 450 cylinders. UK & Europe.",
+    description: "Full Euro pallet supply of FastGas 670g cylinders for UK and European trade partners.\n\n- 75 cases per pallet\n- 450 cylinders total\n- Priority wholesale pricing\n- Delivery by pallet network with tail-lift service",
+    price: 314500, wholesalePrice: 299500, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 12, featured: true, soldCount: 48,
+    images: [fgImg("fastgas-pallet-75cases.jpg"), fgImg("nitrous-oxide-pallets.png")],
+    specs: [...N2O_SPECS, ["Contents", "75 cases / 450 x 670g cylinders"], ["Delivery", "Pallet network, tail-lift required"]],
+  },
+  // ── SmartWhip Cylinders ───────────────────────────────────────────────────
+  {
+    sku: "SW-640G", slug: "smartwhip-640g-nitrous-oxide-cream-charger-cylinder", name: "Smartwhip 640g Nitrous Oxide Cream Charger Cylinder",
+    category: "smartwhips", brand: "smartwhip",
+    short: "Smartwhip 640g food-grade N2O cylinder — compact, reliable, compatible with all major whippers.",
+    description: "The Smartwhip 640g is the compact powerhouse of the N2O cylinder range. Designed for portability without sacrificing capacity.\n\n- 640g food-grade N2O\n- Universal valve thread\n- Works with all Smartwhip-compatible cream whippers",
+    price: 11099, salePrice: 10999, stock: 380, featured: true, bestseller: true, soldCount: 710,
+    images: [fgImg("smartwhip-640g.webp"), fgImg("smartwhip-640g-cylinder.jpg")],
+    specs: [...N2O_SPECS, ["Net weight", "640g N2O"], ["Valve", "Universal thread"]],
   },
   {
-    sku: "SG-CH-600", slug: "trade-carton-600-cream-chargers", name: "Trade Carton — 600 Cream Chargers", category: "trade-packs", brand: "sellinggas-pro",
-    short: "Six boxes of 100 chargers in one trade carton. Wholesale pricing available for approved accounts.",
-    description: "A trade carton containing six boxes of 100 Pro cream chargers.\n\nApproved wholesale customers see trade pricing automatically when ordering the minimum quantity.",
-    price: 26999, wholesalePrice: 19999, wholesaleMinQty: 2, wholesaleAvailable: true, stock: 40, soldCount: 61, images: [img("chargers-600"), img("trade-case")],
-    specs: [...N2O_SPECS, ["Contents", "6 × 100 × 8g chargers"], ["Carton weight", "Approx. 21kg"]],
+    sku: "SW-640G-CASE6", slug: "smartwhip-640g-cream-chargers-pack-of-6", name: "Smartwhip 640g Nitrous Oxide Cylinders - Case of 6",
+    category: "smartwhips", brand: "smartwhip",
+    short: "Case of 6 Smartwhip 640g N2O cylinders. Best value for regular professional use.",
+    description: "Six Smartwhip 640g food-grade N2O cylinders in a protective case. Ideal for cafes, restaurants and culinary professionals.\n\n- 6 x 640g cylinders\n- Protective carry case\n- Best value per cylinder",
+    price: 5500, wholesalePrice: 4800, wholesaleMinQty: 2, wholesaleAvailable: true, stock: 200, bestseller: true, soldCount: 445,
+    images: [fgImg("smartwhip-640g-case6.png")],
+    specs: [...N2O_SPECS, ["Contents", "6 x 640g cylinders"], ["Packing", "Protective carry case"]],
   },
   {
-    sku: "SG-CY-615R", slug: "culinary-cylinder-615g-with-regulator", name: "Culinary N2O Cylinder 615g + Pressure Regulator", category: "cylinders-regulators", brand: "sellinggas",
-    short: "615g culinary cylinder supplied with a pressure regulator and food-safe hose for filling whippers.",
-    description: "A 615g culinary-grade N2O cylinder — the equivalent of roughly 75 standard 8g chargers — supplied with a pressure regulator and food-safe filling hose so it can be connected safely to a cream whipper.\n\n## Safety\nOnly ever dispense through a regulator into a whipper. Never connect a cylinder directly to anything else. Store upright, away from heat.",
-    price: 4499, salePrice: 3999, wholesalePrice: 3299, wholesaleMinQty: 6, wholesaleAvailable: true, stock: 70, featured: true, bestseller: true, soldCount: 330, images: [img("cylinder-615-regulator"), img("cylinder-615"), img("regulator")],
-    specs: [...N2O_SPECS, ["Net weight", "615g N2O"], ["Includes", "Pressure regulator, filling hose"], ["Valve", "M10 × 1"]],
-    variants: [
-      { name: "Single cylinder + regulator", sku: "SG-CY-615R-1", price: 4499, salePrice: 3999, stock: 50 },
-      { name: "Refill cylinder only", sku: "SG-CY-615R-REFILL", price: 3299, salePrice: 2999, stock: 120 },
-    ],
+    sku: "SW-640G-PALLET", slug: "smartwhip-640g-full-pallet-75-cases-450-cylinders", name: "Smartwhip 640g Full Pallet (75 Cases / 450 Cylinders) UK & Europe",
+    category: "smartwhips", brand: "smartwhip",
+    short: "Full Euro pallet of Smartwhip 640g N2O cylinders. 75 cases / 450 cylinders. UK & European trade.",
+    description: "Full pallet supply of Smartwhip 640g cylinders for wholesale and distribution. UK and European trade partners.\n\n- 75 cases / 450 cylinders\n- Pallet delivery included\n- Priority trade pricing",
+    price: 314500, wholesalePrice: 299500, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 10, soldCount: 32,
+    images: [fgImg("smartwhip-640g-pallet.webp"), fgImg("nitrous-oxide-bulk-wholesale.png")],
+    specs: [...N2O_SPECS, ["Contents", "75 cases / 450 x 640g cylinders"], ["Delivery", "Pallet network"]],
+  },
+  // ── Cream Deluxe ──────────────────────────────────────────────────────────
+  {
+    sku: "CDL-666G", slug: "cream-deluxe-gold-666g-cream-charger", name: "Cream Deluxe Gold 666g Nitrous Oxide Cylinder",
+    category: "cream-deluxe", brand: "cream-deluxe",
+    short: "Cream Deluxe Gold 666g food-grade N2O cylinder — premium ultra-lightweight aluminium design.",
+    description: "Upgrade to the ultra-lightweight aluminium Cream Deluxe Gold 666g. A favourite for professionals who demand reliability and style.\n\n- 666g food-grade N2O (E942)\n- Premium aluminium design\n- Compatible with all major cream whippers",
+    price: 11099, salePrice: 10999, stock: 320, featured: true, bestseller: true, soldCount: 580,
+    images: [fgImg("cream-deluxe-666g.png"), fgImg("cream-deluxe-666g-cylinder.jpg")],
+    specs: [...N2O_SPECS, ["Net weight", "666g N2O"], ["Cylinder", "Aluminium, premium finish"]],
   },
   {
-    sku: "SG-CY-2KG", slug: "pro-culinary-cylinder-2kg-with-regulator", name: "Pro Culinary N2O Cylinder 2kg + Regulator", category: "cylinders-regulators", brand: "sellinggas-pro",
-    short: "High-capacity 2kg cylinder with regulator for banqueting and production kitchens.",
-    description: "Built for production kitchens that would otherwise go through hundreds of chargers a week. Supplied with a heavy-duty pressure regulator.\n\n## Restrictions\nAvailable to approved trade accounts only in quantity; retail orders are limited and held for age verification before dispatch.",
-    price: 11999, wholesalePrice: 9499, wholesaleMinQty: 4, wholesaleAvailable: true, stock: 25, isNew: true, soldCount: 44, images: [img("cylinder-2kg")],
-    specs: [...N2O_SPECS, ["Net weight", "2kg N2O"], ["Cylinder", "Aluminium, refillable via supplier exchange"]],
+    sku: "CDL-2000G", slug: "cream-deluxe-special-edition-gold-maxxi-2000g-cream-charger", name: "Cream Deluxe Special Edition Gold Maxxi 2000g Cream Charger",
+    category: "cream-deluxe", brand: "cream-deluxe",
+    short: "A limited, high-capacity catering classic. Experience the Cream Deluxe Gold Maxxi Special Edition.",
+    description: "A limited high-capacity Special Edition Gold Maxxi 2000g cylinder. The ultimate in culinary N2O for professional kitchens and high-volume catering operations.\n\n- 2000g food-grade N2O\n- Special Edition Gold design\n- Limited availability",
+    price: 10095, salePrice: 9999, stock: 180, featured: true, bestseller: true, soldCount: 420,
+    images: [fgImg("cream-deluxe-special-2000g.png"), fgImg("cream-deluxe-special.png")],
+    specs: [...N2O_SPECS, ["Net weight", "2000g N2O"], ["Edition", "Special Edition Gold Maxxi"]],
   },
   {
-    sku: "KL-REG-01", slug: "pressure-regulator-with-hose", name: "Pressure Regulator with Food-Safe Hose", category: "cylinders-regulators", brand: "kitchenline",
-    short: "Replacement regulator with gauge and 1.5m food-safe hose for culinary cylinders.",
-    description: "Brass-bodied regulator with an easy-read gauge and 1.5m braided food-safe hose. Compatible with M10 culinary cylinders and standard whipper heads.",
-    price: 3499, stock: 60, isNew: true, ageRestricted: false, soldCount: 52, images: [img("regulator")],
-    specs: [["Thread", "M10 × 1"], ["Gauge", "0–20 bar"], ["Hose", "1.5m braided, food-safe"]],
+    sku: "CDL-PALLET-666G", slug: "cream-deluxe-sixth-wave-cdl-666g-full-pallet-75-cases-450-cylinders", name: "Cream Deluxe Sixth Wave (CDL) 666g Full Pallet (75 Cases / 450 Cylinders)",
+    category: "cream-deluxe", brand: "cream-deluxe",
+    short: "Full pallet of Cream Deluxe Sixth Wave CDL 666g. 75 Cases / 450 cylinders, UK & European supply.",
+    description: "Full Euro pallet of Cream Deluxe Sixth Wave 666g cylinders for wholesale distribution across UK and Europe.\n\n- 75 cases / 450 cylinders per pallet\n- CDL Sixth Wave design\n- Priority wholesale pricing",
+    price: 265000, wholesalePrice: 249500, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 8, soldCount: 24,
+    images: [fgImg("cream-deluxe-666g.png"), fgImg("nitrous-oxide-pallets.png")],
+    specs: [...N2O_SPECS, ["Contents", "75 cases / 450 x 666g cylinders"]],
+  },
+  // ── Mosa Cream Chargers ───────────────────────────────────────────────────
+  {
+    sku: "MOSA-BOX24", slug: "mosa-cream-chargers-box-of-24-food-grade-n2o-cartridges", name: "Mosa Cream Chargers (Box of 24)",
+    category: "cream-chargers", brand: "mosa",
+    short: "Prepare fresh whipped cream, mousses, espumas and coffee infusions with Mosa 8g N2O chargers.",
+    description: "Mosa Cream Chargers are the professional standard for restaurants and cafes worldwide. Each 8g charger is filled with 99.9% food-grade N2O (E942).\n\n## Box of 24\nIdeal for cafes, home bakers and hospitality operations.\n\n## Compatibility\nFits all standard cream whippers with a universal thread.",
+    price: 10000, salePrice: 9995, stock: 500, featured: true, bestseller: true, soldCount: 950,
+    images: [fgImg("mosa-box24.png"), fgImg("mosa-chargers-box24.jpg")],
+    specs: [...N2O_SPECS, ["Contents", "24 x 8g chargers"], ["Material", "Recyclable steel"]],
   },
   {
-    sku: "KL-WH-050", slug: "stainless-cream-whipper-0-5l", name: "Stainless Steel Cream Whipper 0.5L", category: "cream-whippers", brand: "kitchenline",
-    short: "Dishwasher-safe 0.5L whipper with three decorating nozzles.",
-    description: "A robust 18/8 stainless-steel whipper with a silicone gasket and three decorating tips. Ideal for cafés and home bakers making smaller batches.",
-    price: 3999, salePrice: 3499, stock: 55, featured: true, ageRestricted: false, soldCount: 140, images: [img("whipper-500"), img("nozzles")],
-    specs: [["Capacity", "0.5L"], ["Material", "18/8 stainless steel"], ["Chargers per fill", "1 × 8g"]],
+    sku: "MOSA-600", slug: "mosa-cream-chargers-600-case", name: "Mosa Cream Chargers (600 Case)",
+    category: "cream-chargers", brand: "mosa",
+    short: "Full case of 600 Mosa 8g N2O cream chargers for trade and professional use.",
+    description: "A full trade case of 600 Mosa cream chargers — the choice for hotels, banqueting kitchens and distributors.",
+    price: 220000, wholesalePrice: 195000, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 30, soldCount: 65,
+    images: [fgImg("mosa-cream-chargers-600case.png")],
+    specs: [...N2O_SPECS, ["Contents", "600 x 8g chargers"], ["Material", "Recyclable steel"]],
   },
+  // ── GoldWhip ──────────────────────────────────────────────────────────────
   {
-    sku: "KL-WH-100", slug: "stainless-cream-whipper-1l", name: "Stainless Steel Cream Whipper 1L", category: "cream-whippers", brand: "kitchenline",
-    short: "Professional 1L whipper for cream, espumas and cold-brew infusions.",
-    description: "The workhorse of the pastry section. Full stainless body, all-metal head and three decorating nozzles.",
-    price: 5499, salePrice: 4799, stock: 48, featured: true, bestseller: true, ageRestricted: false, soldCount: 205, images: [img("whipper-1000"), img("nozzles")],
-    specs: [["Capacity", "1L"], ["Material", "18/8 stainless steel"], ["Chargers per fill", "2 × 8g"]],
-    variants: [
-      { name: "Brushed steel", sku: "KL-WH-100-STEEL", price: 5499, salePrice: 4799, stock: 30 },
-      { name: "Matte black", sku: "KL-WH-100-BLACK", price: 5799, salePrice: 4999, stock: 18 },
-    ],
+    sku: "GW-640G", slug: "goldwhip-640g-cream-charger-cylinders-food-grade-n2o", name: "GoldWhip 640g Cream Charger Cylinders - Food-Grade N2O (E942)",
+    category: "nitrous-oxide", brand: "goldwhip",
+    short: "GoldWhip 640g food-grade N2O cylinders — premium quality for professional culinary use.",
+    description: "GoldWhip 640g cylinders are designed for the culinary professional who demands consistent pressure and flavour-neutral nitrous oxide.\n\n- 640g food-grade N2O (E942)\n- Durable aluminium construction\n- Universal thread compatibility",
+    price: 2300, stock: 250, featured: true, soldCount: 320,
+    images: [fgImg("goldwhip-640g.jpg")],
+    specs: [...N2O_SPECS, ["Net weight", "640g N2O"]],
   },
+  // ── Exotic Whip ───────────────────────────────────────────────────────────
   {
-    sku: "KL-WH-100B", slug: "matte-black-cream-whipper-1l", name: "Matte Black Cream Whipper 1L", category: "cream-whippers", brand: "kitchenline",
-    short: "Front-of-house 1L whipper in a scratch-resistant matte black finish.",
-    description: "Same internals as our steel 1L whipper, finished in a matte black coating for open kitchens and bars.",
-    price: 5799, stock: 0, isNew: true, ageRestricted: false, soldCount: 37, images: [img("whipper-1000-black")],
-    specs: [["Capacity", "1L"], ["Finish", "Matte black"]],
+    sku: "EW-666G", slug: "exotic-whip-limited-edition-666g-cream-charger", name: "Exotic Whip Limited Edition 666g",
+    category: "nitrous-oxide", brand: "exotic-whip",
+    short: "Bring a tropical aesthetic to your kitchen with the Exotic Whip Limited Edition 666g.",
+    description: "The Exotic Whip Limited Edition 666g is a visually striking, high-performance N2O cylinder. Limited stock — order while available.\n\n- 666g food-grade N2O\n- Limited Edition tropical design\n- Professional-grade quality",
+    price: 10099, salePrice: 9999, stock: 150, featured: true, bestseller: true, soldCount: 280,
+    images: [fgImg("exotic-whip-666g.png")],
+    specs: [...N2O_SPECS, ["Net weight", "666g N2O"], ["Edition", "Limited Edition"]],
   },
+  // ── Wholesale Nitrous Oxide Pallets ───────────────────────────────────────
   {
-    sku: "KL-CO2-010", slug: "co2-soda-chargers-box-of-10", name: "CO2 Soda Chargers — Box of 10", category: "soda-co2", brand: "kitchenline",
-    short: "8g CO2 chargers for soda siphons and sparkling drinks.",
-    description: "Ten 8g food-grade CO2 chargers for soda siphons. Not for use in cream whippers.",
-    price: 899, stock: 300, ageRestricted: false, soldCount: 96, images: [img("co2-chargers")],
-    specs: [["Gas", "CO2 (E290)"], ["Contents", "10 × 8g"]],
-  },
-  {
-    sku: "KL-NZ-SET", slug: "stainless-decorating-nozzle-set", name: "Stainless Decorating Nozzle Set (4 pcs)", category: "accessories", brand: "kitchenline",
-    short: "Four stainless-steel tips — tulip, star, straight and fine star.",
-    description: "Replacement and upgrade nozzles that fit all standard whipper heads.",
-    price: 1299, salePrice: 999, stock: 150, ageRestricted: false, soldCount: 88, images: [img("nozzles")],
-    specs: [["Pieces", "4"], ["Material", "Stainless steel"]],
-  },
-  {
-    sku: "KL-CLEAN", slug: "whipper-cleaning-kit", name: "Whipper Cleaning Brush Kit", category: "accessories", brand: "kitchenline",
-    short: "Brushes and spare gaskets to keep whippers hygienic.",
-    description: "Two cleaning brushes sized for whipper valves and nozzles, plus three spare silicone gaskets.",
-    price: 899, stock: 120, ageRestricted: false, soldCount: 64, images: [img("cleaning-kit")],
-    specs: [["Includes", "2 brushes, 3 gaskets"]],
-  },
-  {
-    sku: "SG-TR-CASE", slug: "trade-case-615g-cylinders-6", name: "Trade Case — 6 × 615g Cylinders", category: "trade-packs", brand: "sellinggas",
-    short: "Six refill cylinders in a trade case. One regulator per case is recommended.",
-    description: "A trade case of six 615g culinary refill cylinders for approved catering accounts. Dispatched only after business and age verification.",
-    price: 18999, wholesalePrice: 15999, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 20, soldCount: 22, images: [img("trade-case"), img("cylinder-615")],
-    specs: [...N2O_SPECS, ["Contents", "6 × 615g cylinders"]],
-  },
-  {
-    sku: "SG-TR-PALLET", slug: "trade-pallet-cream-chargers", name: "Trade Pallet — Cream Chargers", category: "trade-packs", brand: "sellinggas-pro",
-    short: "Full pallet of charger trade cartons for distributors and large caterers. Approved trade accounts only.",
-    description: "Pallet quantities are supplied only to approved wholesale accounts after business verification. Delivery is by pallet network and requires a tail-lift or loading bay.",
-    price: 399900, wholesalePrice: 329900, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 4, soldCount: 3, images: [img("pallet")],
-    specs: [...N2O_SPECS, ["Contents", "40 trade cartons (24,000 chargers)"], ["Delivery", "Pallet network, 2–4 working days"]],
+    sku: "NO-PALLET-WHOLESALE", slug: "nitrous-oxide-pallet", name: "Nitrous Oxide Bulk & Wholesale Supply - UK & European Trade Partner",
+    category: "nitrous-oxide", brand: "fastgas",
+    short: "Wholesale N2O pallet supply for UK & European trade partners. Multiple brands available.",
+    description: "Wholesale N2O pallet supply for UK & European trade partners. We supply full pallets of FastGas, SmartWhip, Cream Deluxe and other leading brands.\n\n## What's included\n- 75 Cases / 450 Cylinders per pallet\n- Multiple brands available\n- UK & European delivery\n- Dedicated trade desk support",
+    price: 314500, wholesalePrice: 299500, wholesaleMinQty: 1, wholesaleAvailable: true, stock: 20, featured: true, soldCount: 115,
+    images: [fgImg("nitrous-oxide-pallets.png"), fgImg("nitrous-oxide-bulk-wholesale.png")],
+    specs: [...N2O_SPECS, ["Contents", "75 cases / 450 cylinders"], ["Brands available", "FastGas, Smartwhip, Cream Deluxe"], ["Delivery", "Pallet network, UK & Europe"]],
   },
 ];
 
@@ -186,8 +208,8 @@ const faqs = [
 ];
 
 const pages: { slug: string; title: string; type?: "PAGE" | "POST"; excerpt?: string; body: string }[] = [
-  { slug: "about", title: "About sellingGas CM", body: "sellingGas CM supplies culinary gas, cream whippers and accessories to professional kitchens, cafés and caterers.\n\n## Our approach\nWe sell only to adults, only for culinary use, and we verify age before any restricted product is dispatched." },
-  { slug: "terms", title: "Terms of Service", body: "These terms govern purchases from sellingGas CM.\n\n## Eligibility\nYou must be at least 18 years old and purchasing for lawful culinary or catering use.\n\n## Orders\nWe may refuse or cancel any order where we cannot verify age or where we reasonably suspect the products are not intended for culinary use.\n\n## Pricing\nPrices are shown including applicable taxes. Trade prices apply only to approved wholesale accounts.\n\n(Have these terms reviewed by a qualified solicitor before launch.)" },
+  { slug: "about", title: "About FastGas UK", body: "FastGas UK supplies culinary gas, cream whippers and accessories to professional kitchens, cafés and caterers.\n\n## Our approach\nWe sell only to adults, only for culinary use, and we verify age before any restricted product is dispatched." },
+  { slug: "terms", title: "Terms of Service", body: "These terms govern purchases from FastGas UK.\n\n## Eligibility\nYou must be at least 18 years old and purchasing for lawful culinary or catering use.\n\n## Orders\nWe may refuse or cancel any order where we cannot verify age or where we reasonably suspect the products are not intended for culinary use.\n\n## Pricing\nPrices are shown including applicable taxes. Trade prices apply only to approved wholesale accounts.\n\n(Have these terms reviewed by a qualified solicitor before launch.)" },
   { slug: "privacy", title: "Privacy & Data Protection", body: "We collect the information needed to process orders, verify age and meet our legal obligations.\n\n## What we store\nAccount details, date of birth, delivery addresses, order history and a record of age/eligibility checks.\n\n## Payments\nCard payments are processed by our payment provider. We never store card numbers.\n\n(Have this policy reviewed before launch.)" },
   { slug: "refunds", title: "Refund & Return Policy", body: "Unopened, undamaged accessories may be returned within 14 days.\n\n## Gas products\nFor safety reasons, chargers and cylinders cannot be returned once dispatched unless faulty." },
   { slug: "age-policy", title: "Statutory Age Policy (18+)", body: "We do not sell age-restricted products to anyone under 18.\n\n## How we check\n1. Date of birth is recorded when you register — under-18s cannot create an account.\n2. At checkout you confirm you are 18+ and that products are for culinary use.\n3. Orders with restricted products are held until our team verifies your age. Each check is recorded in an audit log.\n4. Couriers may request ID on delivery." },
@@ -201,9 +223,9 @@ const pages: { slug: string; title: string; type?: "PAGE" | "POST"; excerpt?: st
 async function main() {
   // Settings (insert only when missing)
   const settings: Record<string, Prisma.InputJsonValue> = {
-    storeName: "sellingGas CM",
+    storeName: "FastGas UK",
     currency: "GBP",
-    allowedCountries: ["GB"],
+    allowedCountries: ["GB", "IE"],
     shippingFlat: 695,
     freeShippingThreshold: 15000,
     wholesaleShippingFlat: 4500,
@@ -211,10 +233,28 @@ async function main() {
     minimumAge: 18,
     supportEmail: "",
     supportPhone: "",
+    whatsappNumber: "+44 7343 053226",
     bankTransferDetails: "Bank details will be provided by our team once your order is approved.",
+    testimonials: [
+      {
+        name: "Jennifer T.",
+        location: "Manchester",
+        quote: "\"Absolutely seamless service! I needed a replacement gas canister quickly before a weekend family barbecue, and buyfastgas.uk delivered exactly as promised. The ordering process was incredibly straightforward, and the delivery arrived right on time. It's hard to find such reliable service these days. I will definitely be using them again!\"",
+      },
+      {
+        name: "Matteo R",
+        location: "Milano",
+        quote: "\"Servizio davvero eccellente e velocissimo! Ero un po' scettico sull'ordinare dal Regno Unito, ma la spedizione è stata rapidissima e senza alcun tipo di problema. Il prodotto è di ottima qualità e il prezzo è super conveniente rispetto a quello che trovo qui a livello locale. Molto consigliato per chi cerca affidabilità e convenienza!\"",
+      },
+      {
+        name: "Directeur Logistique",
+        location: "Bruxelles",
+        quote: "\"Pour notre entreprise, la régularité et la fiabilité de l'approvisionnement sont cruciales. buyfastgas.uk a parfaitement répondu à nos attentes. La commande en gros a été traitée rapidement, le suivi de livraison était transparent et la facturation impeccable. Un partenaire professionnel avec qui nous allons continuer à travailler pour nos futurs volumes.\"",
+      },
+    ],
   };
   for (const [key, value] of Object.entries(settings)) {
-    await db.siteSetting.upsert({ where: { key }, create: { key, value }, update: {} });
+    await db.siteSetting.upsert({ where: { key }, create: { key, value }, update: { value } });
   }
 
   for (const c of categories) await db.category.upsert({ where: { slug: c.slug }, create: c, update: {} });
@@ -267,9 +307,10 @@ async function main() {
   if ((await db.banner.count()) === 0) {
     await db.banner.createMany({
       data: [
-        { placement: "ANNOUNCEMENT", title: "Free tracked delivery on orders over £150", linkUrl: "/products", linkLabel: "Shop now", sortOrder: 0 },
-        { placement: "ANNOUNCEMENT", title: "Trade accounts: apply for wholesale pricing", linkUrl: "/wholesale", linkLabel: "Apply", sortOrder: 1 },
-        { placement: "HERO", title: "Professional culinary gas, done properly", subtitle: "Cream chargers, regulated cylinders and whippers for professional kitchens — age-verified and dispatched fast.", linkUrl: "/products", linkLabel: "Shop the range", imageUrl: "/images/banners/hero.svg", sortOrder: 0 },
+        { placement: "ANNOUNCEMENT", title: "Pay with Crypto & get -5% discount", linkUrl: "/products", linkLabel: "Shop now", sortOrder: 0 },
+        { placement: "ANNOUNCEMENT", title: "Instant transfer with Revolut", linkUrl: "/products", linkLabel: "Order now", sortOrder: 1 },
+        { placement: "ANNOUNCEMENT", title: "Free tracked delivery on orders over £150", linkUrl: "/products", linkLabel: "Shop now", sortOrder: 2 },
+        { placement: "HERO", title: "FastGas Nitrous Oxide: Premium CreamChargers for Sale", subtitle: "Order high-purity FastGas 670g, 2000g, and Smartwhip cylinders with guaranteed 48-hour delivery across the UK, Ireland, and Europe.", linkUrl: "/products", linkLabel: "Shop Retail", imageUrl: "/images/fastgas/fastgas-hero.png", sortOrder: 0 },
       ],
     });
   }

@@ -1,4 +1,4 @@
-# sellingGas CM
+# FastGas UK
 
 A Next.js 16 e-commerce application for culinary gas, cream whippers and accessories, with a customer storefront, accounts, checkout, wholesale programme, compliance controls and an admin dashboard.
 
