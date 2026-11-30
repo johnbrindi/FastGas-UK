@@ -4,6 +4,7 @@ import { StatefulForm, useFormActionState } from "@/components/ui/stateful-form"
 import {useState} from "react";
 import { changePasswordAction, saveAddressAction, updateProfileAction } from "@/app/actions/account";
 import { Checkbox, Field, FormMessage, Input, Select } from "@/components/ui/form";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Button } from "@/components/ui/button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { COUNTRY_NAMES } from "@/lib/utils";
@@ -46,13 +47,13 @@ export function ChangePasswordForm() {
         <FormMessage ok={state.ok} message={state.message} />
       </div>
       <Field label="Current password" name="currentPassword" error={state.errors?.currentPassword}>
-        <Input id="currentPassword" name="currentPassword" type="password" autoComplete="current-password" />
+        <PasswordInput id="currentPassword" name="currentPassword" autoComplete="current-password" />
       </Field>
       <Field label="New password" name="password" error={state.errors?.password}>
-        <Input id="password" name="password" type="password" autoComplete="new-password" />
+        <PasswordInput id="password" name="password" autoComplete="new-password" />
       </Field>
       <Field label="Confirm new password" name="confirmPassword" error={state.errors?.confirmPassword}>
-        <Input id="confirmPassword" name="confirmPassword" type="password" autoComplete="new-password" />
+        <PasswordInput id="confirmPassword" name="confirmPassword" autoComplete="new-password" />
       </Field>
       <div>
         <SubmitButton pendingText="Saving…">Change password</SubmitButton>

@@ -55,6 +55,7 @@ await step("Homepage renders with header, hero, featured products and footer", a
   await page.getByRole("button", { name: "I am 18 or over" }).click();
   assert(await page.locator("h1").first().isVisible(), "no hero heading");
   assert((await page.locator("article").count()) >= 4, "featured products missing");
+  assert((await page.locator('[aria-roledescription="carousel"]').count()) >= 3, "category carousels missing");
   assert(await page.getByText("Strictly 18+.").first().isVisible(), "safety notice missing");
   await page.screenshot({ path: `${SHOTS}/desktop-home.png`, fullPage: true });
 });
@@ -130,6 +131,15 @@ await step("Cart page: quantity +/−, remove, persistence across reload", async
 await step("Checkout requires sign-in", async () => {
   await go("/checkout");
   assert(page.url().includes("/login?next=%2Fcheckout"), `not redirected: ${page.url()}`);
+});
+
+await step("Password field has a show/hide toggle", async () => {
+  await go("/login");
+  await page.getByLabel("Password", { exact: true }).fill("peekaboo1");
+  await page.getByRole("button", { name: "Show password" }).click();
+  assert((await page.locator("#password").getAttribute("type")) === "text", "password not revealed");
+  await page.getByRole("button", { name: "Hide password" }).click();
+  assert((await page.locator("#password").getAttribute("type")) === "password", "password not hidden again");
 });
 
 await step("Registration rejects under-18 date of birth", async () => {
@@ -226,7 +236,7 @@ await step("Sign-in is rate limited after repeated failures", async () => {
   let limited = false;
   for (let i = 0; i < 10 && !limited; i++) {
     await page.getByLabel("Email").fill(email);
-    await page.getByLabel("Password").fill("wrong-password");
+    await page.getByLabel("Password", { exact: true }).fill("wrong-password");
     await page.getByRole("button", { name: "Sign in" }).click();
     await page.getByText(/Incorrect email or password|Too many attempts/).waitFor();
     limited = await page.getByText(/Too many attempts/).isVisible();
@@ -257,7 +267,7 @@ await step("Admin login → dashboard statistics", async () => {
   assert(ADMIN_EMAIL && ADMIN_PASSWORD, "ADMIN_EMAIL / ADMIN_PASSWORD not set");
   await go("/login");
   await page.getByLabel("Email").fill(ADMIN_EMAIL);
-  await page.getByLabel("Password").fill(ADMIN_PASSWORD);
+  await page.getByLabel("Password", { exact: true }).fill(ADMIN_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.waitForURL(/\/admin/);
   await page.getByText("Awaiting age verification").first().waitFor();
@@ -352,7 +362,7 @@ await step("Customer resets password with the staff link, then signs in", async 
   await p.getByText("invalid or has expired").waitFor();
   await p.goto(BASE + "/login", { waitUntil: "networkidle" });
   await p.getByLabel("Email").fill(customer.email);
-  await p.getByLabel("Password").fill("NewPass123!");
+  await p.getByLabel("Password", { exact: true }).fill("NewPass123!");
   await p.getByRole("button", { name: "Sign in" }).click();
   await p.waitForURL(/\/account/);
   await c.close();

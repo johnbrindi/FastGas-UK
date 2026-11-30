@@ -32,21 +32,21 @@ export async function Header() {
     <>
       <AnnouncementBar items={banners} />
       <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-4">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 lg:h-20">
           <MobileNav categories={categories} links={NAV_LINKS} signedIn={!!user} isAdmin={user?.role === "ADMIN"} />
           <Link href="/" className="shrink-0" aria-label={`${settings.storeName} home`}>
             <Logo name={settings.storeName} />
           </Link>
-          <nav className="ml-6 hidden items-center gap-1 text-sm lg:flex" aria-label="Main">
-            <Link href="/" className="rounded-md px-3 py-2 hover:bg-secondary">
+          <nav className="mx-auto hidden items-center text-xs font-medium uppercase tracking-[0.14em] lg:flex xl:text-[13px]" aria-label="Main">
+            <Link href="/" className="rounded-md px-2.5 py-2 text-foreground/75 transition-colors hover:text-foreground xl:px-3.5">
               Home
             </Link>
             <div className="group relative">
-              <Link href="/categories" className="flex items-center gap-1 rounded-md px-3 py-2 hover:bg-secondary">
+              <Link href="/categories" className="flex items-center gap-1 rounded-md px-2.5 py-2 text-foreground/75 transition-colors hover:text-foreground xl:px-3.5">
                 Categories <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden />
               </Link>
               <div className="invisible absolute left-0 top-full z-50 w-[560px] pt-2 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-                <div className="grid grid-cols-2 gap-1 rounded-md border bg-card p-3 shadow-lg">
+                <div className="grid grid-cols-2 gap-1 rounded-md border bg-card p-3 normal-case tracking-normal shadow-lg">
                   {categories.map((c) => (
                     <Link key={c.slug} href={`/products?category=${c.slug}`} className="rounded-md p-3 hover:bg-secondary">
                       <span className="block text-sm font-medium">{c.name}</span>
@@ -60,13 +60,13 @@ export async function Header() {
               </div>
             </div>
             {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-md px-3 py-2 hover:bg-secondary">
+              <Link key={l.href} href={l.href} className="rounded-md px-2.5 py-2 text-foreground/75 transition-colors hover:text-foreground xl:px-3.5">
                 {l.label}
               </Link>
             ))}
           </nav>
-          <div className="ml-auto flex items-center gap-1">
-            <form action="/products" className="relative hidden md:block" role="search">
+          <div className="ml-auto flex items-center gap-0.5 sm:gap-1 lg:ml-0">
+            <form action="/products" className="relative hidden md:block lg:hidden xl:block" role="search">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
               <input
                 name="q"
