@@ -1,4 +1,7 @@
-export function Logo({ name, inverted }: { name: string; inverted?: boolean }) {
+export function Logo({ name, inverted, wordmark }: { name: string; inverted?: boolean; wordmark?: boolean }) {
+  if (wordmark) {
+    return <span className={`font-serif text-[1.45rem] font-medium leading-none tracking-tight sm:text-[1.7rem] ${inverted ? "text-white" : "text-[#0e0c0b]"}`}>{name}</span>;
+  }
   const [first, ...rest] = name.split(" ");
   return (
     <span className="flex items-center gap-2">

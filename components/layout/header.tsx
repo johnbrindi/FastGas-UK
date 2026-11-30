@@ -31,18 +31,18 @@ export async function Header() {
   return (
     <>
       <AnnouncementBar items={banners} />
-      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 lg:h-20">
+      <header className="sticky top-0 z-40 border-b border-black/5 bg-white/85 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:gap-4 lg:h-24">
           <MobileNav categories={categories} links={NAV_LINKS} signedIn={!!user} isAdmin={user?.role === "ADMIN"} />
           <Link href="/" className="shrink-0" aria-label={`${settings.storeName} home`}>
-            <Logo name={settings.storeName} />
+            <Logo name={settings.storeName} wordmark />
           </Link>
-          <nav className="mx-auto hidden items-center text-xs font-medium uppercase tracking-[0.14em] lg:flex xl:text-[13px]" aria-label="Main">
-            <Link href="/" className="rounded-md px-2.5 py-2 text-foreground/75 transition-colors hover:text-foreground xl:px-3.5">
+          <nav className="mx-auto hidden items-center text-[13px] font-normal uppercase tracking-[0.1em] lg:flex xl:text-[15px]" aria-label="Main">
+            <Link href="/" className="rounded-md px-2.5 py-2 text-[#1a1a1a] transition-colors hover:text-[#0e0c0b]/60 xl:px-3.5">
               Home
             </Link>
             <div className="group relative">
-              <Link href="/categories" className="flex items-center gap-1 rounded-md px-2.5 py-2 text-foreground/75 transition-colors hover:text-foreground xl:px-3.5">
+              <Link href="/categories" className="flex items-center gap-1 rounded-md px-2.5 py-2 text-[#1a1a1a] transition-colors hover:text-[#0e0c0b]/60 xl:px-3.5">
                 Categories <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" aria-hidden />
               </Link>
               <div className="invisible absolute left-0 top-full z-50 w-[560px] pt-2 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
@@ -60,30 +60,22 @@ export async function Header() {
               </div>
             </div>
             {NAV_LINKS.map((l) => (
-              <Link key={l.href} href={l.href} className="rounded-md px-2.5 py-2 text-foreground/75 transition-colors hover:text-foreground xl:px-3.5">
+              <Link key={l.href} href={l.href} className="rounded-md px-2.5 py-2 text-[#1a1a1a] transition-colors hover:text-[#0e0c0b]/60 xl:px-3.5">
                 {l.label}
               </Link>
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-0.5 sm:gap-1 lg:ml-0">
-            <form action="/products" className="relative hidden md:block lg:hidden xl:block" role="search">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
-              <input
-                name="q"
-                type="search"
-                placeholder="Search products"
-                aria-label="Search products"
-                className="h-9 w-44 rounded-md border bg-card pl-8 pr-3 text-sm focus:w-60 focus:border-accent focus:outline-none xl:w-52"
-              />
-            </form>
+            <Link href="/products" className="hidden rounded-md p-2 text-foreground/80 hover:text-foreground md:block" aria-label="Search products">
+              <Search className="size-5" aria-hidden />
+            </Link>
             <Link
               href={user ? (user.role === "ADMIN" ? "/admin" : "/account") : "/login"}
-              className="flex items-center gap-1.5 rounded-md p-2 text-sm hover:bg-secondary"
+              className="flex items-center rounded-md p-2 text-foreground/80 hover:text-foreground"
               aria-label={user ? "Your account" : "Sign in"}
             >
               <User className="size-5" />
-              <span className="hidden max-w-28 truncate xl:inline">{user ? user.name.split(" ")[0] : "Sign in"}</span>
-            </Link>
+                          </Link>
             <CartButton />
           </div>
         </div>

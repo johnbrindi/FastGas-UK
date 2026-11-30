@@ -37,9 +37,9 @@ export function AddToCartButton({
         onClick={onClick}
         disabled={disabled}
         aria-label={disabled ? `${item.name} is out of stock` : added ? `${item.name} added to cart` : `Add ${item.name} to cart`}
-        className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full border bg-card text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-[4px] bg-[#f3f5f8] text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
       >
-        {added ? <Check className="size-[18px]" aria-hidden /> : <ShoppingCart className="size-[18px]" aria-hidden />}
+        {added ? <Check className="size-4" aria-hidden /> : <ShoppingCart className="size-4" aria-hidden />}
       </button>
     );
   }

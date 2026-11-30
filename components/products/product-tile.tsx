@@ -11,15 +11,15 @@ export function ProductTile({ product, currency, inGrid }: { product: ProductCar
   const image = product.images[0];
   const discount = original ? Math.round(((original - current) / original) * 100) : 0;
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-md bg-white text-[#0b0b10] shadow-sm ${inGrid ? "" : "w-[68%] shrink-0 snap-start min-[480px]:w-[45%] md:w-[31%] lg:w-[23.5%]"}`}>
-      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-[#f4f5f9]">
+    <article className={`group flex flex-col overflow-hidden rounded-[4px] bg-white text-[#030303] ${inGrid ? "" : "w-[62%] shrink-0 snap-start min-[480px]:w-[42%] md:w-[30%] lg:w-[calc(25%-15px)]"}`}>
+      <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-white">
         {image && (
           <Image
             src={image.url}
             alt={image.alt ?? product.name}
             fill
             sizes="(min-width: 1024px) 260px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 68vw"
-            className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
         )}
         <span className="absolute left-2 top-2 flex flex-col items-start gap-1">
@@ -31,16 +31,16 @@ export function ProductTile({ product, currency, inGrid }: { product: ProductCar
           <span className="absolute inset-x-0 bottom-0 bg-black/75 py-1 text-center text-[11px] font-semibold uppercase tracking-wider text-white">Out of stock</span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col p-3 sm:p-4">
-        <h3 className="line-clamp-2 min-h-[2.5em] font-serif text-[15px] font-medium leading-snug">
-          <Link href={`/products/${product.slug}`} className="hover:text-accent">
+      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-3 sm:px-3 sm:pb-3">
+        <h3 className="line-clamp-2 min-h-[2.7em] font-serif text-[13px] leading-[1.35] sm:text-sm">
+          <Link href={`/products/${product.slug}`} className="hover:underline">
             {product.name}
           </Link>
         </h3>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+        <div className="mt-auto flex items-end justify-between gap-2 pt-2.5">
           <div className="leading-tight">
-            {original && <span className="block text-xs text-[#777] line-through">{formatMoney(original, currency)}</span>}
-            <span className="text-base font-bold">
+            {original && <span className="block text-[10px] text-[#8d8d8d] line-through">{formatMoney(original, currency)}</span>}
+            <span className="text-[13px] font-bold text-[#171717] sm:text-sm">
               {hasOptions && <span className="mr-1 text-xs font-normal text-[#666]">From</span>}
               {formatMoney(current, currency)}
             </span>
@@ -49,9 +49,9 @@ export function ProductTile({ product, currency, inGrid }: { product: ProductCar
             <Link
               href={`/products/${product.slug}`}
               aria-label={`Choose options for ${product.name}`}
-              className="flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors hover:border-[#0b0b10] hover:bg-[#0b0b10] hover:text-white"
+              className="flex size-8 shrink-0 items-center justify-center rounded-[4px] bg-[#f3f5f8] text-[#0b0b0b] transition-colors hover:bg-[#0b0b0b] hover:text-white"
             >
-              <ArrowRight className="size-[18px]" aria-hidden />
+              <ArrowRight className="size-4" aria-hidden />
             </Link>
           ) : (
             <AddToCartButton

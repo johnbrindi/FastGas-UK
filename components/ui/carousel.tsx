@@ -29,7 +29,7 @@ export function Carousel({ children, label, className }: { children: React.React
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
   };
 
-  const arrow = "absolute top-1/2 z-10 hidden size-10 -translate-y-1/2 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white shadow-lg backdrop-blur transition hover:bg-black md:flex disabled:pointer-events-none disabled:opacity-0";
+  const arrow = "absolute top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center text-white/50 transition hover:text-white md:flex disabled:pointer-events-none disabled:opacity-0";
 
   return (
     <div className={cn("relative min-w-0", className)} role="region" aria-roledescription="carousel" aria-label={label}>
@@ -40,11 +40,12 @@ export function Carousel({ children, label, className }: { children: React.React
       >
         {children}
       </div>
-      <div aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0 hidden w-16 bg-gradient-to-l from-[#0b0b10] to-transparent transition-opacity md:block", edges.end && "opacity-0")} />
-      <button type="button" className={cn(arrow, "-left-3")} onClick={() => scroll(-1)} disabled={edges.start} aria-label={`Previous ${label}`}>
+      <div aria-hidden className={cn("pointer-events-none absolute inset-y-0 left-0 hidden w-10 bg-gradient-to-r from-[#0e0c0b] to-transparent transition-opacity md:block", edges.start && "opacity-0")} />
+      <div aria-hidden className={cn("pointer-events-none absolute inset-y-0 right-0 hidden w-14 bg-gradient-to-l from-[#0e0c0b] to-transparent transition-opacity md:block", edges.end && "opacity-0")} />
+      <button type="button" className={cn(arrow, "left-1 xl:-left-8")} onClick={() => scroll(-1)} disabled={edges.start} aria-label={`Previous ${label}`}>
         <ChevronLeft className="size-5" aria-hidden />
       </button>
-      <button type="button" className={cn(arrow, "-right-3")} onClick={() => scroll(1)} disabled={edges.end} aria-label={`More ${label}`}>
+      <button type="button" className={cn(arrow, "right-1 xl:-right-8")} onClick={() => scroll(1)} disabled={edges.end} aria-label={`More ${label}`}>
         <ChevronRight className="size-5" aria-hidden />
       </button>
     </div>
