@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#9aa0aa"/><stop offset=".35" stop-color="#f1f2f5"/><stop offset=".6" stop-color="#c9ccd3"/><stop offset="1" stop-color="#7d838d"/></linearGradient>
+    <linearGradient id="dark" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset=".4" stop-color="#3a3a3f"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#6b5ad4"/><stop offset=".45" stop-color="#a89cf5"/><stop offset="1" stop-color="#6b5ad4"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f5f9"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity=".08"/>
+  
+  <g transform="translate(160 220)">
+    <circle cx="200" cy="140" r="120" fill="url(#metal)" stroke="#444" stroke-width="8"/>
+    <circle cx="200" cy="140" r="92" fill="#fff"/>
+    <line x1="132.45001850481378" y1="179" x2="122.05771365940052" y2="185" stroke="#111" stroke-width="4"/><line x1="122.42729216127468" y1="148.15322013487693" x2="110.49302941685539" y2="149.40756169408877" stroke="#111" stroke-width="4"/><line x1="125.81759172897803" y1="115.89667443875409" x2="114.40491353343619" y2="112.18847050625473" stroke="#111" stroke-width="4"/><line x1="142.03470361276325" y1="87.80781270400905" x2="133.11696570703452" y2="79.77824542770276" stroke="#111" stroke-width="4"/><line x1="168.27454184008758" y1="68.74345430387713" x2="163.393702123178" y2="57.78090881216592" stroke="#111" stroke-width="4"/><line x1="200" y1="62" x2="200" y2="50" stroke="#111" stroke-width="4"/><line x1="231.72545815991242" y1="68.74345430387713" x2="236.60629787682203" y2="57.78090881216592" stroke="#111" stroke-width="4"/><line x1="257.9652963872368" y1="87.80781270400905" x2="266.8830342929655" y2="79.77824542770276" stroke="#111" stroke-width="4"/><line x1="274.182408271022" y1="115.8966744387541" x2="285.5950864665638" y2="112.18847050625473" stroke="#111" stroke-width="4"/><line x1="277.5727078387253" y1="148.15322013487696" x2="289.5069705831446" y2="149.4075616940888" stroke="#111" stroke-width="4"/><line x1="267.5499814951862" y1="179" x2="277.9422863405995" y2="185" stroke="#111" stroke-width="4"/>
+    <line x1="200" y1="140" x2="250" y2="90" stroke="#cc272e" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="200" cy="140" r="10" fill="#111"/>
+    <text x="200" y="200" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#111">BAR</text>
+    <rect x="160" y="260" width="80" height="80" fill="url(#metal)"/>
+    <rect x="320" y="270" width="140" height="40" rx="8" fill="url(#metal)"/>
+    <path d="M460 290 C 560 290, 520 450, 380 430" stroke="#6b5ad4" stroke-width="22" fill="none" stroke-linecap="round"/>
+    <rect x="175" y="340" width="50" height="60" fill="url(#dark)"/>
+  </g>
+</svg>

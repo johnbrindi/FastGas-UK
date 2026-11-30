@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <linearGradient id="metal" x1="0" x2="1"><stop offset="0" stop-color="#9aa0aa"/><stop offset=".35" stop-color="#f1f2f5"/><stop offset=".6" stop-color="#c9ccd3"/><stop offset="1" stop-color="#7d838d"/></linearGradient>
+    <linearGradient id="dark" x1="0" x2="1"><stop offset="0" stop-color="#111"/><stop offset=".4" stop-color="#3a3a3f"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient>
+    <linearGradient id="acc" x1="0" x2="1"><stop offset="0" stop-color="#6b5ad4"/><stop offset=".45" stop-color="#a89cf5"/><stop offset="1" stop-color="#6b5ad4"/></linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f4f5f9"/></radialGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#glow)"/>
+  <ellipse cx="400" cy="690" rx="250" ry="26" fill="#000" opacity=".08"/>
+  
+  <g transform="translate(180 220)">
+    <rect x="0" y="180" width="440" height="40" rx="20" fill="url(#dark)"/>
+    <line x1="300" y1="160" x2="300" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="309" y1="160" x2="309" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="318" y1="160" x2="318" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="327" y1="160" x2="327" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="336" y1="160" x2="336" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="345" y1="160" x2="345" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="354" y1="160" x2="354" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="363" y1="160" x2="363" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="372" y1="160" x2="372" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="381" y1="160" x2="381" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="390" y1="160" x2="390" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="399" y1="160" x2="399" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="408" y1="160" x2="408" y2="240" stroke="#6b5ad4" stroke-width="5"/><line x1="417" y1="160" x2="417" y2="240" stroke="#6b5ad4" stroke-width="5"/>
+    <rect x="40" y="40" width="300" height="24" rx="12" fill="url(#dark)"/>
+    <line x1="260" y1="24" x2="260" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="268" y1="24" x2="268" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="276" y1="24" x2="276" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="284" y1="24" x2="284" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="292" y1="24" x2="292" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="300" y1="24" x2="300" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="308" y1="24" x2="308" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="316" y1="24" x2="316" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="324" y1="24" x2="324" y2="80" stroke="#a89cf5" stroke-width="4"/><line x1="332" y1="24" x2="332" y2="80" stroke="#a89cf5" stroke-width="4"/>
+    <circle cx="120" cy="330" r="50" fill="url(#metal)"/><circle cx="240" cy="340" r="36" fill="url(#metal)"/><circle cx="340" cy="335" r="28" fill="url(#metal)"/>
+  </g>
+</svg>

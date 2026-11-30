@@ -1,0 +1,448 @@
+// sellingGas CM — database schema
+// Money values are stored as integers in minor units (pence/cents).
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum WholesaleStatus {
+  NONE
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum AgeVerificationStatus {
+  UNVERIFIED // only a self-declared date of birth
+  PENDING // ID submitted / awaiting review
+  VERIFIED
+  REJECTED
+}
+
+enum OrderStatus {
+  AWAITING_VERIFICATION
+  PENDING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentMethod {
+  STRIPE
+  BANK_TRANSFER
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCEEDED
+  FAILED
+  REFUNDED
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+enum ApplicationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum EnquiryType {
+  CONTACT
+  WHOLESALE
+}
+
+enum EnquiryStatus {
+  NEW
+  IN_PROGRESS
+  CLOSED
+}
+
+enum BannerPlacement {
+  ANNOUNCEMENT
+  HERO
+}
+
+enum ContentType {
+  PAGE
+  POST
+}
+
+model User {
+  id                    String                @id @default(cuid())
+  email                 String                @unique
+  passwordHash          String
+  name                  String
+  phone                 String?
+  companyName           String?
+  role                  Role                  @default(CUSTOMER)
+  dateOfBirth           DateTime?
+  ageStatus             AgeVerificationStatus @default(UNVERIFIED)
+  ageVerifiedAt         DateTime?
+  ageVerificationMethod String?
+  wholesaleStatus       WholesaleStatus       @default(NONE)
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+
+  sessions                 Session[]
+  resetTokens              PasswordResetToken[]
+  addresses                Address[]
+  orders                   Order[]
+  wholesaleApplications    WholesaleApplication[] @relation("applicant")
+  reviewedApplications     WholesaleApplication[] @relation("reviewer")
+  complianceEvents         ComplianceEvent[]
+}
+
+model Session {
+  id        String   @id // sha256 of the cookie token
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model PasswordResetToken {
+  id        String    @id // sha256 of the emailed token
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Address {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label      String?
+  fullName   String
+  line1      String
+  line2      String?
+  city       String
+  region     String?
+  postalCode String
+  country    String // ISO 3166-1 alpha-2
+  phone      String?
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  imageUrl    String?
+  sortOrder   Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String
+  slug      String    @unique
+  createdAt DateTime  @default(now())
+  products  Product[]
+}
+
+model Product {
+  id                 String   @id @default(cuid())
+  name               String
+  slug               String   @unique
+  sku                String   @unique
+  shortDescription   String?
+  description        String?
+  categoryId         String?
+  category           Category? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  brandId            String?
+  brand              Brand?   @relation(fields: [brandId], references: [id], onDelete: SetNull)
+  price              Int // regular price, minor units
+  salePrice          Int? // discounted price, minor units
+  wholesalePrice     Int? // only shown/charged to APPROVED wholesale customers
+  wholesaleMinQty    Int      @default(1)
+  wholesaleAvailable Boolean  @default(false)
+  stock              Int      @default(0)
+  isActive           Boolean  @default(true)
+  isFeatured         Boolean  @default(false)
+  isBestseller       Boolean  @default(false)
+  isNew              Boolean  @default(false)
+  ageRestricted      Boolean  @default(true)
+  specifications     Json?    // [{ label, value }]
+  soldCount          Int      @default(0)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  images     ProductImage[]
+  variants   ProductVariant[]
+  orderItems OrderItem[]
+
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+}
+
+model ProductVariant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name       String
+  sku        String      @unique
+  price      Int
+  salePrice  Int?
+  stock      Int         @default(0)
+  sortOrder  Int         @default(0)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  orderItems OrderItem[]
+
+  @@index([productId])
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  orderNumber    String        @unique
+  userId         String
+  user           User          @relation(fields: [userId], references: [id])
+  status         OrderStatus   @default(PENDING_PAYMENT)
+  email          String
+  phone          String?
+  shipFullName   String
+  shipLine1      String
+  shipLine2      String?
+  shipCity       String
+  shipRegion     String?
+  shipPostalCode String
+  shipCountry    String
+  subtotal       Int
+  discountTotal  Int           @default(0)
+  shippingTotal  Int
+  total          Int
+  currency       String
+  discountCode   String?
+  paymentMethod  PaymentMethod
+  isWholesale    Boolean       @default(false)
+  customerNote   String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  items            OrderItem[]
+  payments         Payment[]
+  events           OrderEvent[]
+  complianceEvents ComplianceEvent[]
+
+  @@index([userId])
+  @@index([status])
+}
+
+model OrderItem {
+  id          String          @id @default(cuid())
+  orderId     String
+  order       Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId   String?
+  product     Product?        @relation(fields: [productId], references: [id], onDelete: SetNull)
+  variantId   String?
+  variant     ProductVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  name        String
+  variantName String?
+  sku         String
+  unitPrice   Int
+  quantity    Int
+  lineTotal   Int
+
+  @@index([orderId])
+}
+
+model OrderEvent {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  createdAt DateTime    @default(now())
+
+  @@index([orderId])
+}
+
+model Payment {
+  id          String        @id @default(cuid())
+  orderId     String
+  order       Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  method      PaymentMethod
+  providerRef String?       @unique
+  amount      Int
+  currency    String
+  status      PaymentStatus @default(PENDING)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([orderId])
+}
+
+model Discount {
+  id          String       @id @default(cuid())
+  code        String       @unique
+  description String?
+  type        DiscountType
+  value       Int // percent (1-100) or minor units
+  minSubtotal Int          @default(0)
+  maxUses     Int?
+  usedCount   Int          @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  isActive    Boolean      @default(true)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model WholesaleApplication {
+  id                 String            @id @default(cuid())
+  userId             String
+  user               User              @relation("applicant", fields: [userId], references: [id], onDelete: Cascade)
+  companyName        String
+  registrationNumber String?
+  vatNumber          String?
+  businessType       String
+  contactName        String
+  email              String
+  phone              String
+  addressLine        String
+  city               String
+  postalCode         String
+  country            String
+  website            String?
+  expectedVolume     String?
+  message            String?
+  status             ApplicationStatus @default(PENDING)
+  reviewNote         String?
+  reviewedAt         DateTime?
+  reviewedById       String?
+  reviewedBy         User?             @relation("reviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  @@index([status])
+}
+
+model Enquiry {
+  id        String        @id @default(cuid())
+  type      EnquiryType
+  name      String
+  email     String
+  phone     String?
+  company   String?
+  subject   String?
+  message   String
+  status    EnquiryStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([status])
+}
+
+model Faq {
+  id          String   @id @default(cuid())
+  question    String
+  answer      String
+  category    String   @default("General")
+  sortOrder   Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Banner {
+  id        String          @id @default(cuid())
+  placement BannerPlacement
+  title     String
+  subtitle  String?
+  linkUrl   String?
+  linkLabel String?
+  imageUrl  String?
+  isActive  Boolean         @default(true)
+  sortOrder Int             @default(0)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+}
+
+model ContentPage {
+  id          String      @id @default(cuid())
+  type        ContentType @default(PAGE)
+  slug        String      @unique
+  title       String
+  excerpt     String?
+  body        String // plain text with blank-line paragraphs and "## " headings
+  isPublished Boolean     @default(true)
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+}
+
+model SiteSetting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Audit log for age / eligibility / jurisdiction checks.
+model ComplianceEvent {
+  id        String   @id @default(cuid())
+  type      String // e.g. AGE_DECLARED, AGE_VERIFIED, AGE_REJECTED, CHECKOUT_BLOCKED, USE_DECLARATION, JURISDICTION_BLOCKED
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  orderId   String?
+  order     Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  detail    Json?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([type])
+}
+
+// Images uploaded through the admin dashboard (stored in Postgres so no extra storage credentials are needed).
+model MediaAsset {
+  id        String   @id @default(cuid())
+  filename  String
+  mimeType  String
+  size      Int
+  data      Bytes
+  createdAt DateTime @default(now())
+}
