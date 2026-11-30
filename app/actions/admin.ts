@@ -447,6 +447,13 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
   if (minimumAge < 18) errors.minimumAge = "Minimum age cannot be lower than 18.";
   const whatsapp = str(fd, "whatsappNumber");
   if (whatsapp && !/^\+?[\d\s()-]{8,20}$/.test(whatsapp)) errors.whatsappNumber = "Enter the number with country code, e.g. +44 7343 053226.";
+  const urls = { instagramUrl: str(fd, "instagramUrl"), xUrl: str(fd, "xUrl") };
+  for (const [k, v] of Object.entries(urls)) if (v && !/^https:\/\/\S+$/.test(v)) errors[k] = "Use a full https:// link.";
+  const testimonials = str(fd, "testimonials")
+    .split("\n")
+    .map((l) => l.split("|").map((p) => p.trim()))
+    .filter((p) => p.some(Boolean));
+  if (testimonials.some((p) => p.length !== 3 || !p[0] || !p[2])) errors.testimonials = "One review per line: Name | Location | Review.";
   if (Object.keys(errors).length) return { errors };
 
   const values: Partial<typeof DEFAULT_SETTINGS> = {
@@ -461,6 +468,8 @@ export async function saveSettingsAction(_: FormState, fd: FormData): Promise<Fo
     supportEmail: str(fd, "supportEmail"),
     supportPhone: str(fd, "supportPhone"),
     whatsappNumber: str(fd, "whatsappNumber"),
+    ...urls,
+    testimonials: testimonials.map(([name, location, quote]) => ({ name, location, quote })),
     bankTransferDetails: str(fd, "bankTransferDetails"),
   };
   await db.$transaction(

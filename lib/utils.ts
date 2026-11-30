@@ -1,5 +1,8 @@
+import { twMerge } from "tailwind-merge";
+
+/** Joins class names; later Tailwind classes override conflicting earlier ones (e.g. a custom bg on a Button). */
 export function cn(...classes: Array<string | number | false | null | undefined>): string {
-  return classes.filter(Boolean).join(" ");
+  return twMerge(classes.filter((c): c is string => typeof c === "string" && c.length > 0));
 }
 
 export function slugify(input: string): string {

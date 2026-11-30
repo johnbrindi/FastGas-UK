@@ -6,12 +6,12 @@ import { formatMoney } from "@/lib/money";
 import { AddToCartButton } from "./add-to-cart-button";
 
 /** Compact product card used in homepage carousels. */
-export function ProductTile({ product, currency }: { product: ProductCardData; currency: string }) {
+export function ProductTile({ product, currency, inGrid }: { product: ProductCardData; currency: string; inGrid?: boolean }) {
   const { current, original, hasOptions, inStock } = cardPricing(product);
   const image = product.images[0];
   const discount = original ? Math.round(((original - current) / original) * 100) : 0;
   return (
-    <article className="group flex w-[68%] shrink-0 snap-start flex-col overflow-hidden rounded-md bg-white text-[#0b0b10] shadow-sm min-[480px]:w-[45%] md:w-[31%] lg:w-[23.5%]">
+    <article className={`group flex flex-col overflow-hidden rounded-md bg-white text-[#0b0b10] shadow-sm ${inGrid ? "" : "w-[68%] shrink-0 snap-start min-[480px]:w-[45%] md:w-[31%] lg:w-[23.5%]"}`}>
       <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-[#f4f5f9]">
         {image && (
           <Image
@@ -25,6 +25,7 @@ export function ProductTile({ product, currency }: { product: ProductCardData; c
         <span className="absolute left-2 top-2 flex flex-col items-start gap-1">
           {discount > 0 && <span className="rounded-sm bg-destructive px-1.5 py-0.5 text-[11px] font-bold text-white">-{discount}%</span>}
           {product.isNew && <span className="rounded-sm bg-accent px-1.5 py-0.5 text-[11px] font-semibold text-white">New</span>}
+          {product.isBestseller && <span className="rounded-sm bg-[#0b0b10] px-1.5 py-0.5 text-[11px] font-semibold text-white">Bestseller</span>}
         </span>
         {!inStock && (
           <span className="absolute inset-x-0 bottom-0 bg-black/75 py-1 text-center text-[11px] font-semibold uppercase tracking-wider text-white">Out of stock</span>

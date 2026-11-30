@@ -70,6 +70,26 @@ export async function Footer() {
               </a>
             </p>
           )}
+          {(settings.instagramUrl || settings.xUrl) && (
+            <div className="mt-5 flex gap-2">
+              {settings.instagramUrl && (
+                <a href={settings.instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex size-10 items-center justify-center rounded-full border border-background/20 text-background/70 hover:border-background hover:text-background">
+                  <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </a>
+              )}
+              {settings.xUrl && (
+                <a href={settings.xUrl} target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)" className="flex size-10 items-center justify-center rounded-full border border-background/20 text-background/70 hover:border-background hover:text-background">
+                  <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+                    <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
+                  </svg>
+                </a>
+              )}
+            </div>
+          )}
           {email && (
             <p className="mt-1 text-sm text-background/60">
               <a href={`mailto:${email}`} className="hover:text-background">

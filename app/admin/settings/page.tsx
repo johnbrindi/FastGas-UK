@@ -52,6 +52,24 @@ export default async function AdminSettings() {
             </AdminField>
           </div>
         </Panel>
+        <Panel title="Social & reviews">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <AdminField name="instagramUrl" label="Instagram link" hint="Shown in the footer when set.">
+              <Input name="instagramUrl" type="url" placeholder="https://instagram.com/…" defaultValue={s.instagramUrl} />
+            </AdminField>
+            <AdminField name="xUrl" label="X (Twitter) link" hint="Shown in the footer when set.">
+              <Input name="xUrl" type="url" placeholder="https://x.com/…" defaultValue={s.xUrl} />
+            </AdminField>
+            <AdminField
+              name="testimonials"
+              label="Customer reviews (homepage)"
+              hint="One per line: Name | Location | Review. Only add genuine reviews you have permission to publish. The section is hidden when empty."
+              className="sm:col-span-2"
+            >
+              <Textarea name="testimonials" rows={4} placeholder="Sam R. | Leeds | Fast delivery and well packed." defaultValue={s.testimonials.map((t) => `${t.name} | ${t.location} | ${t.quote}`).join("\n")} />
+            </AdminField>
+          </div>
+        </Panel>
         <Panel title="Delivery">
           <div className="grid gap-4 sm:grid-cols-3">
             <AdminField name="shippingFlat" label="Standard delivery fee">
