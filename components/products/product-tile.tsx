@@ -24,7 +24,7 @@ export function ProductTile({
 
   if (showFullButton) {
     return (
-      <article className={`group flex flex-col overflow-hidden rounded-[8px] bg-white text-[#030303] ${inGrid ? "" : "w-[75%] shrink-0 snap-start min-[480px]:w-[48%] md:w-[32%] lg:w-[calc(25%-16px)] xl:w-[calc(20%-16px)]"}`}>
+      <article className={`group flex flex-col overflow-hidden rounded-[8px] border border-gray-200/80 bg-white text-[#030303] shadow-sm transition-all hover:border-[#493ba6]/40 hover:shadow-md ${inGrid ? "" : "w-[75%] shrink-0 snap-start min-[480px]:w-[48%] md:w-[32%] lg:w-[calc(25%-16px)] xl:w-[calc(20%-16px)]"}`}>
         <Link href={`/products/${product.slug}`} className="relative block aspect-square overflow-hidden bg-white p-3">
           {image && (
             <Image
